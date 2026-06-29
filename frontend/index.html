@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarvam FDSE - Sovereign Agentic Platform</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <header>
+        <div class="logo">
+            <span class="gradient-text">SARVAM AI</span>
+            <span class="badge">FDSE Platform</span>
+        </div>
+        <div class="system-status">
+            <span class="status-dot green"></span> System Online
+        </div>
+    </header>
+
+    <main class="grid-container">
+        <!-- Control Panel: Recording & Chat Input -->
+        <section class="card glassmorphism controls-panel">
+            <h2>Interact with Sovereign Agent</h2>
+            <p class="subtitle">Ask database queries, trigger localized translation/dubbing jobs, or query documentation specs.</p>
+            
+            <div class="tab-container">
+                <button class="tab-btn active" onclick="switchTab('voice')">Voice Input</button>
+                <button class="tab-btn" onclick="switchTab('text')">Text Input</button>
+            </div>
+
+            <div id="voice-tab" class="tab-content active">
+                <div class="voice-widget">
+                    <button id="record-btn" class="mic-button">
+                        <svg class="mic-icon" viewBox="0 0 24 24">
+                            <path d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z" />
+                        </svg>
+                    </button>
+                    <span id="voice-status" class="voice-status-text">Click mic to record or submit simulation query</span>
+                </div>
+                <div class="simulation-selector">
+                    <label for="simulate-prompt">Simulate Voice Input Query:</label>
+                    <select id="simulate-prompt" class="select-dropdown">
+                        <option value="Show all product inventory">Show all product inventory (SQL Select Query)</option>
+                        <option value="Translate: We are launching a voice platform to Hindi">Translate: We are launching a voice platform to Hindi (Dubbing Job)</option>
+                        <option value="What is the average latency of Samvaad?">What is the average latency of Samvaad? (KB Document search)</option>
+                    </select>
+                    <button class="btn btn-primary" id="btn-submit-simulate">Submit Simulation</button>
+                </div>
+            </div>
+
+            <div id="text-tab" class="tab-content">
+                <div class="input-group">
+                    <textarea id="text-input" placeholder="Type a message or SQL query (e.g. SELECT * FROM system_metrics;)..." rows="4"></textarea>
+                    <button id="send-btn" class="btn btn-primary">Send Message</button>
+                </div>
+            </div>
+            
+            <div class="audio-response-card" id="audio-response-container" style="display:none;">
+                <h4>Agent Voice Response</h4>
+                <audio id="audio-player" controls></audio>
+            </div>
+        </section>
+
+        <!-- Dynamic Agent Execution Trace -->
+        <section class="card glassmorphism log-panel">
+            <h3>Agent Reasoning & execution trace</h3>
+            <div class="log-stream" id="reasoning-logs">
+                <div class="log-entry system">System initialized. Awaiting user input to trigger orchestration...</div>
+            </div>
+        </section>
+
+        <!-- SQL DB & Async Worker Status Monitors -->
+        <section class="card glassmorphism metrics-panel">
+            <h3>Async Background Job Queue</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Job ID</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Payload</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queue-tbody">
+                        <tr>
+                            <td colspan="5" class="empty-row">No jobs enqueued yet.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-queue" style="margin-top: 12px;">Refresh Queue</button>
+        </section>
+
+        <section class="card glassmorphism db-panel">
+            <h3>Platform DB System Metrics</h3>
+            <div class="metrics-grid" id="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">DB Connection</span>
+                    <span class="metric-value">Active (SQLite)</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">MCP Server</span>
+                    <span class="metric-value">Connected</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Designed for Sarvam AI Forward Deployed Software Engineer Preparation Platform.
+    </footer>
+
+    <script src="/app.js"></script>
+</body>
+</html>
